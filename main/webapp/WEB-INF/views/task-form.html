@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm Công Việc Mới</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { padding: 40px; }
+        .error { color: #dc3545; font-size: 0.9rem; margin-top: 4px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1 class="text-center mb-4">Thêm Công Việc Mới</h1>
+
+            <form th:action="@{/tasks}" th:object="${taskItem}" method="post">
+
+                <div class="form-group">
+                    <label>Mã công việc</label>
+                    <input type="text" class="form-control" th:field="*{id}">
+                </div>
+
+                <div class="form-group">
+                    <label>Tiêu đề công việc <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" th:field="*{title}">
+                    <div class="error" th:errors="*{title}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Hạn hoàn thành <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control" th:field="*{deadline}">
+                    <div class="error" th:errors="*{deadline}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Mức độ ưu tiên <span class="text-danger">*</span></label>
+                    <select class="form-control" th:field="*{priority}">
+                        <option value="">-- Chọn mức ưu tiên --</option>
+                        <option value="HIGH">HIGH</option>
+                        <option value="MEDIUM">MEDIUM</option>
+                        <option value="LOW">LOW</option>
+                    </select>
+                    <div class="error" th:errors="*{priority}"></div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg px-5">Lưu Công Việc</button>
+                    <a th:href="@{/tasks}" class="btn btn-secondary btn-lg px-5 ml-3">Quay lại danh sách</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

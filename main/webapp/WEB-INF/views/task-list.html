@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách Công việc</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { padding: 30px; }
+        .priority-high { color: #dc3545; font-weight: bold; }
+        .priority-medium { color: #fd7e14; font-weight: bold; }
+        .priority-low { color: #28a745; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 class="text-center mb-4">Danh sách Công việc</h1>
+
+    <div class="text-center mb-4">
+        <a th:href="@{/tasks/new}" class="btn btn-success btn-lg">+ Thêm công việc mới</a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="thead-light">
+        <tr>
+            <th>Mã công việc</th>
+            <th>Tên công việc</th>
+            <th>Hạn hoàn thành</th>
+            <th>Ưu tiên</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(tasks)}">
+            <td colspan="4" class="text-center">Chưa có công việc nào. Hãy thêm mới!</td>
+        </tr>
+
+        <tr th:each="task : ${tasks}">
+            <td th:text="${task.id}"></td>
+            <td th:text="${task.title}"></td>
+            <td th:text="${task.deadline}"></td>
+            <td>
+            <span th:class="${task.priority == 'HIGH'} ? 'priority-high' :
+                          ${task.priority == 'MEDIUM'} ? 'priority-medium' : 'priority-low'"
+                  th:text="${task.priority}"></span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
